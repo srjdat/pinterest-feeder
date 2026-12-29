@@ -62,6 +62,7 @@ def create_dataset(image_list: list[Any], train_mode: bool):
             json.dump(dataset_list, outfile, indent=2)
 
 # @profile
+@torch.no_grad()
 def dataset(**kwargs):
 
     # create the dataset without any labels right now
@@ -108,6 +109,9 @@ def dataset(**kwargs):
     process = CLIPProcessor.from_pretrained('openai/clip-vit-base-patch32')
 
     for image, item in zip(images_list, data_list): # type: ignore
+        # if image.filename != item['image_filename']: 
+        #     print(f"image: {image.filename}, data_item_filename: {item['image_filename']}")
+
         #  create the image embedding to use
         image_info = process(images=image, return_tensors='pt').to(device) # type: ignore
         image_features = model.get_image_features(pixel_values=image_info['pixel_values'])
