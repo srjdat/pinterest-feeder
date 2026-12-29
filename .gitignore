@@ -8,3 +8,7 @@ make_train_data/
 src/naming.py
 *sample/
 backups/
+train_sample/
+test_sample/
+data copy.json
+.teditor/
